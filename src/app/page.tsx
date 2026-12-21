@@ -148,6 +148,8 @@ export default function LandingPage() {
           <Link href="/login" className="underline hover:text-white">Login</Link>
           {" · "}
           <Link href="/signup" className="underline hover:text-white">Create account</Link>
+          {" · "}
+          <Link href="/privacy" className="underline hover:text-white">Privacy Policy</Link>
         </p>
       </footer>
     </main>
