@@ -30,8 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const metadata: Metadata = {
   title: {
-    default: "wacrm",
-    template: "%s — wacrm",
+    default: process.env.NEXT_PUBLIC_BRAND_NAME || "XChat CRM",
+    template: `%s — ${process.env.NEXT_PUBLIC_BRAND_NAME || "XChat CRM"}`,
   },
   robots: {
     index: false,
