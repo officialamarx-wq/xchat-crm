@@ -10,15 +10,27 @@ const features = [
   ["Automations", "Automatic welcome messages, keyword replies and follow-ups, so customers get answers even after hours."],
   ["Sales Pipeline", "Track every lead on a Kanban board, from New to Won, with your full sales pipeline in one place."],
   ["Reports", "See how many messages were sent, read and replied to, clearly on one dashboard."],
+  ["AI Auto-Reply", "An AI assistant trained on your business answers customer questions 24×7, and hands the chat to your team when it is not sure."],
 ];
 
 const plans = [
   { name: "Starter", price: "₹999", note: "/month onwards", highlight: false,
-    points: ["1 WhatsApp number", "Contacts and tags", "Broadcast campaigns", "Shared inbox (2 users)"] },
+    points: ["1 WhatsApp number", "Shared inbox (5 users)", "Contacts and tags", "Broadcast campaigns", "Quick replies"] },
   { name: "Growth", price: "₹1,999", note: "/month onwards", highlight: true,
-    points: ["Everything in Starter", "Automations and follow-ups", "Sales pipeline", "Team inbox (5 users)", "Setup help included"] },
+    points: ["Everything in Starter", "Unlimited team members", "Automations and follow-ups", "Sales pipeline", "Setup help included"] },
   { name: "Business", price: "Custom", note: "based on your volume", highlight: false,
-    points: ["More numbers and users", "API access", "Priority support", "Custom automation setup"] },
+    points: ["Multiple WhatsApp numbers", "Dedicated account manager", "API access", "Priority support", "Custom automation setup"] },
+];
+
+const addons = [
+  ["AI Auto-Reply (24×7 answers)", "₹499/mo"],
+  ["Chatbot menu (press 1 for prices…)", "₹799/mo"],
+  ["Website order updates + cart reminders", "₹999/mo"],
+  ["Payment links in chat", "₹299/mo"],
+  ["Campaign management (4 campaigns)", "₹1,499/mo"],
+  ["Click-to-WhatsApp ad setup", "₹999/ad"],
+  ["Extra WhatsApp number", "₹499/mo"],
+  ["One-time setup (number, Meta, 3 templates, training)", "₹1,499"],
 ];
 
 const faqs = [
@@ -27,7 +39,9 @@ const faqs = [
   ["Who can I send bulk messages to?",
    "Only customers who have opted in to receive messages from you. Sending spam without permission breaks Meta's rules and can get your number restricted."],
   ["What do messages cost?",
-   "Meta charges per template conversation, depending on category and country. Our service fee is separate, and we will give you an exact estimate during setup."],
+   "Meta charges per message, depending on category and country, and bills your own Meta account directly. We add 0% markup on message charges — you only pay our plan fee."],
+  ["How does the free trial work?",
+   "Every new account gets 7 days free with all Starter features. No card needed. After 7 days, choose a plan to continue — your chats, contacts and settings stay saved."],
   ["I am not technical. What happens then?",
    "No problem. We help you connect your WhatsApp Business number, get your templates approved, and run your first campaign."],
 ];
@@ -108,8 +122,11 @@ export default function LandingPage() {
 
       <section id="pricing" className="mx-auto max-w-6xl px-6 py-12">
         <h2 className="text-center text-3xl font-extrabold">Simple pricing</h2>
+        <p className="mx-auto mt-4 w-fit rounded-full bg-emerald-500 px-5 py-2 text-center text-sm font-bold text-emerald-950">
+          7 days FREE trial — no card needed
+        </p>
         <p className="mt-3 text-center text-sm text-emerald-50/60">
-          Meta's per-message charges apply separately. Your final quote depends on your volume.
+          0% markup on WhatsApp message charges: Meta bills your account directly. All prices + 18% GST.
         </p>
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
           {plans.map((plan) => (
@@ -127,6 +144,17 @@ export default function LandingPage() {
               </a>
             </article>
           ))}
+        </div>
+        <div className="mx-auto mt-10 max-w-3xl rounded-3xl border border-white/10 bg-white/[0.04] p-7">
+          <h3 className="font-bold uppercase tracking-wide text-emerald-300">Add-ons</h3>
+          <ul className="mt-4 divide-y divide-white/10 text-sm text-emerald-50/85">
+            {addons.map(([name, price]) => (
+              <li key={name} className="flex justify-between gap-4 py-2.5">
+                <span>{name}</span>
+                <span className="whitespace-nowrap font-semibold">{price}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
