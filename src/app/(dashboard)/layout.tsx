@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DashboardShell } from "./dashboard-shell";
-import { TrialEnded } from "./trial-ended";
+import { TrialEnded, TrialBanner } from "./trial-ended";
 import { getCurrentAccount } from "@/lib/auth/account";
 
 // Server layout whose only job is to declare "do not index" metadata
@@ -23,11 +23,11 @@ export const metadata: Metadata = {
 
 /**
  * Free-trial gate (migration 071). Returns the account's access end
- * date when it has passed, otherwise null. Any failure (not signed in,
+ * date, or null when access is unlimited. Any failure (not signed in,
  * column not migrated yet, network) fails OPEN so a database hiccup
  * never locks a paying client out — the normal auth guards still apply.
  */
-async function expiredAccessUntil(): Promise<string | null> {
+async function accessUntil(): Promise<{ until: string; msLeft: number } | null> {
   try {
     const { supabase, accountId } = await getCurrentAccount();
     const { data, error } = await supabase
@@ -36,9 +36,8 @@ async function expiredAccessUntil(): Promise<string | null> {
       .eq("id", accountId)
       .maybeSingle();
     if (error || !data?.access_until) return null;
-    return new Date(data.access_until).getTime() < Date.now()
-      ? data.access_until
-      : null;
+    const until = data.access_until as string;
+    return { until, msLeft: new Date(until).getTime() - Date.now() };
   } catch {
     return null;
   }
@@ -49,7 +48,16 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const ended = await expiredAccessUntil();
-  if (ended) return <TrialEnded endedAt={ended} />;
+  const access = await accessUntil();
+  if (access) {
+    const { until, msLeft } = access;
+    if (msLeft <= 0) return <TrialEnded endedAt={until} />;
+    const daysLeft = Math.ceil(msLeft / 86_400_000);
+    return (
+      <DashboardShell banner={<TrialBanner daysLeft={daysLeft} />}>
+        {children}
+      </DashboardShell>
+    );
+  }
   return <DashboardShell>{children}</DashboardShell>;
 }

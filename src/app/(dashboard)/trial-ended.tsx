@@ -54,3 +54,25 @@ export function TrialEnded({ endedAt }: { endedAt: string }) {
     </main>
   );
 }
+
+/** Slim notice above every dashboard page while access is time-limited. */
+export function TrialBanner({ daysLeft }: { daysLeft: number }) {
+  const label =
+    daysLeft === 1 ? "1 day left" : `${daysLeft} days left`;
+  return (
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-primary/40 bg-primary/10 px-4 py-3 text-sm">
+      <span>
+        <strong className="font-semibold">Free trial: {label}.</strong>{" "}
+        <span className="text-muted-foreground">
+          Trial khatam hone se pehle plan lijiye — aapka data safe rahega.
+        </span>
+      </span>
+      <a
+        href="mailto:officialamarx@gmail.com?subject=XChat%20CRM%20plan"
+        className="inline-flex min-h-9 items-center rounded-md bg-primary px-3 font-medium text-primary-foreground"
+      >
+        Choose a plan
+      </a>
+    </div>
+  );
+}
